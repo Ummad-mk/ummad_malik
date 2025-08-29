@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aiman Malik - Clinical Psychology</title>
+    <style>
+        :root {
+            --primary-color: #1e3c72;
+            --secondary-color: #2a5298;
+            --text-primary: #2c3e50;
+            --text-secondary: #7f8c8d;
+            --bg-gradient: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --shadow-light: 0 20px 40px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 30px 60px rgba(30, 60, 114, 0.2);
+            --border-radius: 25px;
+            --border-radius-sm: 15px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Glass morphism components */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-light);
+        }
+
+        /* Header Section */
+        .header {
+            padding: 40px;
+            margin-bottom: 30px;
+            text-align: center;
+            animation: slideInDown 1.2s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(30, 60, 114, 0.1), transparent);
+            animation: shimmer 3s infinite linear;
+            z-index: -1;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--bg-gradient);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid var(--glass-border);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .profile-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: translateX(-100%);
+            animation: shine 2s infinite;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            transition: transform 0.5s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(30, 60, 114, 0.4);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            font-weight: 300;
+            background: linear-gradient(45deg, var(--text-primary), var(--primary-color), var(--secondary-color));
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textGradient 3s infinite alternate;
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .contact-item a {
+            color: inherit;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .contact-item a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--bg-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .contact-item a:hover::after {
+            width: 100%;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 35px;
+            margin-bottom: 25px;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(50px);
+            animation: slideInUp 0.8s ease-out forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(30, 60, 114, 0.05), transparent);
+            transition: left 0.8s ease;
+            z-index: 0;
+        }
+
+        .section:hover::before {
+            left: 100%;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .section > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section:nth-child(n+2) {
+            animation-delay: calc((var(--i) - 1) * 0.2s);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--bg-gradient);
+            border-radius: 2px;
+        }
+
+        /* Experience and Education Items */
+        .experience-item,
+        .education-item {
+            margin-bottom: 30px;
+            padding: 25px;
+            border-left: 4px solid var(--primary-color);
+            background: rgba(30, 60, 114, 0.05);
+            border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-item::before,
+        .education-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(30, 60, 114, 0.1), rgba(42, 82, 152, 0.1));
+            transition: width 0.5s ease;
+            z-index: -1;
+        }
+
+        .experience-item:hover::before,
+        .education-item:hover::before {
+            width: 100%;
+        }
+
+        .experience-item:hover,
+        .education-item:hover {
+            transform: translateX(10px);
+            border-left-width: 6px;
+            box-shadow: 0 10px 25px rgba(30, 60, 114, 0.15);
+        }
+
+        .job-title,
+        .degree {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .company,
+        .institution {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .date {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .location {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .description ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        .description li {
+            margin-bottom: 8px;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .skill-category {
+            background: rgba(30, 60, 114, 0.05);
+            padding: 25px;
+            border-radius: 20px;
+            border-left: 4px solid var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            background: rgba(30, 60, 114, 0.1);
+            box-shadow: 0 15px 30px rgba(30, 60, 114, 0.2);
+        }
+
+        .skill-category h4 {
+            margin-bottom: 15px;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: var(--bg-gradient);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-tag::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover::before {
+            width: 200px;
+            height: 200px;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(30, 60, 114, 0.4);
+        }
+
+        /* Quote Section */
+        .psychology-quote {
+            text-align: center;
+            font-style: italic;
+            color: var(--text-secondary);
+            margin: 20px 0;
+            font-size: 1.1rem;
+            background: rgba(30, 60, 114, 0.05);
+            padding: 20px;
+            border-radius: var(--border-radius-sm);
+            border-left: 4px solid var(--primary-color);
+            position: relative;
+        }
+
+        .psychology-quote::before,
+        .psychology-quote::after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--primary-color);
+            position: absolute;
+            opacity: 0.3;
+        }
+
+        .psychology-quote::before {
+            top: -10px;
+            left: 20px;
+        }
+
+        .psychology-quote::after {
+            bottom: -30px;
+            right: 20px;
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: floatUp 20s infinite linear;
+            font-size: 2rem;
+            will-change: transform;
+        }
+
+        /* Awards Grid */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .award-item {
+            background: rgba(30, 60, 114, 0.05);
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid rgba(30, 60, 114, 0.2);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .award-item::before {
+            content: '🏆';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+        }
+
+        .award-item:hover {
+            border-color: var(--primary-color);
+            background: rgba(30, 60, 114, 0.15);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(30, 60, 114, 0.25);
+        }
+
+        .award-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .award-item ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .award-item li {
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(30, 60, 114, 0.1);
+        }
+
+        .award-item li:last-child {
+            border-bottom: none;
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            from { transform: translateX(-100%) translateY(-100%) rotate(0deg); }
+            to { transform: translateX(100%) translateY(100%) rotate(360deg); }
+        }
+
+        @keyframes shine {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(100%); }
+        }
+
+        @keyframes textGradient {
+            from { background-position: 0% 50%; }
+            to { background-position: 100% 50%; }
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.1;
+            }
+            to {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 25px;
+                border-radius: 20px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .section {
+                padding: 25px;
+                border-radius: 20px;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .awards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .floating-elements {
+                display: none;
+            }
+            
+            .section {
+                break-inside: avoid;
+                box-shadow: none;
+            }
+            
+            body {
+                background: white;
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements" id="floatingElements">
+        <!-- Floating elements will be generated by JavaScript -->
+    </div>
+
+    <div class="container">
+        <header class="header glass">
+            <div class="profile-image">
+                <img src="aiman.jpg" alt="Aiman Malik" loading="lazy">
+            </div>
+            <h1>Aiman Malik</h1>
+            <div class="subtitle">Trainee Clinical Psychologist | Mental Health Advocate | Researcher</div>
+            <div class="psychology-quote">
+                The good life is a process, not a state of being. It is a direction, not a destination. - Carl Rogers
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📞</span>
+                    <a href="https://wa.me/923004760201" target="_blank" rel="noopener">+92-300-4760201</a>
+                </div>
+                <div class="contact-item">
+                    <span>✉️</span>
+                    <a href="mailto:3.aimanmalik@gmail.com" target="_blank" rel="noopener">
+                        3.aimanmalik@gmail.com
+                    </a>
+                </div>
+                <div class="contact-item">
+                    <span>💼</span>
+                    <a href="https://www.linkedin.com/in/aiman-malikk" target="_blank" rel="noopener">linkedin.com/in/aiman-malikk</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="section glass" style="--i: 2">
+            <h2 class="section-title">Education</h2>
+            <div class="education-item">
+                <div class="degree">Bachelor in Clinical Psychology</div>
+                <div class="institution">University of the Punjab</div>
+                <div class="location">Lahore, Pakistan</div>
+                <div class="date">2021 - 2025</div>
+                <div class="description">
+                    <strong>CGPA: 3.77</strong><br>
+                    Comprehensive study of human behavior, mental processes, and therapeutic interventions with focus on clinical assessment and treatment methodologies.
+                </div>
+            </div>
+            <div class="education-item">
+                <div class="degree">Intermediate - Pre Medical</div>
+                <div class="institution">KIPS Girls College</div>
+                <div class="location">Lahore, Pakistan</div>
+                <div class="date">2019 - 2021</div>
+                <div class="description">
+                    <strong>Score: 98%</strong><br>
+                    Exceptional academic performance in pre-medical sciences, establishing a strong foundation for psychology studies.
+                </div>
+            </div>
+        </section>
+
+        <section class="section glass" style="--i: 3">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="experience-item">
+                <div class="job-title">Career-Prep Fellowship</div>
+                <div class="company">Amal Academy</div>
+                <div class="location">Lahore, Pakistan</div>
+                <div class="date">December 2024 – February 2025</div>
+                <div class="description">
+                    <em>Stanford University-funded education startup focused on professional skills development</em>
+                    <ul>
+                        <li><strong>Communication Excellence:</strong> Secured highly competitive Stanford University Fellowship, outperforming 3,500+ applicants through rigorous selection process</li>
+                        <li><strong>Skills Development:</strong> Completed 150 hours of intensive business skills training, enhancing leadership, communication, problem-solving, and collaboration capabilities</li>
+                        <li><strong>Professional Growth:</strong> Developed high-impact delivery methods and strategic thinking approaches</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="experience-item">
+                <div class="job-title">Psychology Intern</div>
+                <div class="company">District Headquarters Hospital</div>
+                <div class="location">Narowal, Pakistan</div>
+                <div class="date">December 2023 – January 2024</div>
+                <div class="description">
+                    <em>Secondary-level healthcare facility serving as primary medical center for the district</em>
+                    <ul>
+                        <li><strong>Psychological Assessment:</strong> Conducted 25+ informal assessments under senior psychologist supervision</li>
+                        <li><strong>Active Listening:</strong> Engaged with 50+ clients through observation and interviews, accurately identifying and addressing their psychological needs</li>
+                        <li><strong>Rapport Building:</strong> Created trusting therapeutic environments encouraging open communication and pattern identification</li>
+                        <li><strong>Individualized Care:</strong> Developed personalized care plans ensuring improved client outcomes</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section glass" style="--i: 4">
+            <h2 class="section-title">Research Experience</h2>
+            <div class="experience-item">
+                <div class="job-title">Lead Researcher</div>
+                <div class="company">Homesickness and Academic Performance in University Students</div>
+                <div class="location">Lahore, Pakistan</div>
+                <div class="date">March 2024 – September 2024</div>
+                <div class="description">
+                    <em>Research collaboration with Clinical & Counseling Psychology Department, University of Punjab</em>
+                    <ul>
+                        <li><strong>Social Support Analysis:</strong> Investigated impact of social support on hostel residents, discovering 30% improvement in adjustment</li>
+                        <li><strong>Mental Health Prevention:</strong> Identified significant reduction in loneliness, contributing to mental health issue prevention strategies</li>
+                        <li><strong>Academic Correlation:</strong> Explored relationship between homesickness and academic performance in university settings</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section glass" style="--i: 5">
+            <h2 class="section-title">Core Competencies</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Clinical Skills</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Psychological Assessment</span>
+                        <span class="skill-tag">Active Listening</span>
+                        <span class="skill-tag">Rapport Building</span>
+                        <span class="skill-tag">Care Planning</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>Research & Analysis</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Research Design</span>
+                        <span class="skill-tag">Data Analysis</span>
+                        <span class="skill-tag">Statistical Methods</span>
+                        <span class="skill-tag">Academic Writing</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>Professional Skills</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Leadership</span>
+                        <span class="skill-tag">Communication</span>
+                        <span class="skill-tag">Problem-Solving</span>
+                        <span class="skill-tag">Collaboration</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>Interests & Learning</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Book Reading</span>
+                        <span class="skill-tag">Ted Talks</span>
+                        <span class="skill-tag">Continuous Learning</span>
+                        <span class="skill-tag">Mental Health Advocacy</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section glass" style="--i: 6">
+            <h2 class="section-title">Honors & Achievements</h2>
+            <div class="awards-grid">
+                <div class="award-item">
+                    <div class="award-title">Academic Scholarships</div>
+                    <ul>
+                        <li>Benevolent Fund Scholarship - Government of Punjab (2019-Present)</li>
+                        <li>Full Merit-Based Scholarship - KIPS Girls College (2019-2021)</li>
+                        <li>PEEF Scholarship - Government Program (2023)</li>
+                    </ul>
+                </div>
+                <div class="award-item">
+                    <div class="award-title">Volunteer Impact</div>
+                    <ul>
+                        <li>Fundraising: PKR 6,000 raised for cancer patients at Shaukat Khanum Hospital</li>
+                        <li>Social Media Campaign Management</li>
+                        <li>Community Health Awareness</li>
+                    </ul>
+                </div>
+                <div class="award-item">
+                    <div class="award-title">Professional Development</div>
+                    <ul>
+                        <li>"The Arts and Science of Relationships" - Coursera (2023)</li>
+                        <li>"Chronic Opioid Therapy Tapering" - Coursera (2023)</li>
+                        <li>Stanford University Fellowship Recognition</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        class PortfolioAnimations {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                this.createFloatingElements();
+                this.setupIntersectionObserver();
+                this.setupEventListeners();
+                this.addAccessibilityFeatures();
+            }
+
+            createFloatingElements() {
+                const container = document.getElementById('floatingElements');
+                const emojis = ['🧠', '💭', '🔬', '📚', '💡', '🎯', '🌟', '💪', '🎓', '✨', '🏆', '💙'];
+                
+                emojis.forEach((emoji, index) => {
+                    const element = document.createElement('div');
+                    element.className = 'floating-element';
+                    element.textContent = emoji;
+                    element.style.left = `${(index * 8) + 10}%`;
+                    element.style.animationDelay = `${index * 2}s`;
+                    container.appendChild(element);
+                });
+            }
+
+            setupIntersectionObserver() {
+                const options = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.animationPlayState = 'running';
+                        }
+                    });
+                }, options);
+
+                document.querySelectorAll('.section').forEach(section => {
+                    observer.observe(section);
+                });
+            }
+
+            setupEventListeners() {
+                // Optimized scroll handling
+                let ticking = false;
+                const handleScroll = () => {
+                    if (!ticking) {
+                        requestAnimationFrame(() => {
+                            this.updateParallax();
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                };
+
+                window.addEventListener('scroll', handleScroll, { passive: true });
+
+                // Skill tag interactions
+                document.querySelectorAll('.skill-tag').forEach(tag => {
+                    tag.addEventListener('click', this.handleSkillTagClick.bind(this));
+                });
+
+                // Section click effects
+                document.querySelectorAll('.section').forEach(section => {
+                    section.addEventListener('click', this.createRippleEffect.bind(this));
+                });
+            }
+
+            updateParallax() {
+                const scrolled = window.pageYOffset;
+                const floatingElements = document.querySelectorAll('.floating-element');
+                
+                floatingElements.forEach((element, index) => {
+                    const speed = 0.1 + (index * 0.02);
+                    const yPos = -(scrolled * speed);
+                    element.style.transform = `translateY(${yPos}px)`;
+                });
+            }
+
+            handleSkillTagClick(event) {
+                const tag = event.target;
+                tag.style.animation = 'none';
+                requestAnimationFrame(() => {
+                    tag.style.animation = '';
+                });
+            }
+
+            createRippleEffect(event) {
+                const section = event.currentTarget;
+                const rect = section.getBoundingClientRect();
+                const ripple = document.createElement('div');
+                const size = Math.max(rect.width, rect.height);
+                const x = event.clientX - rect.left - size / 2;
+                const y = event.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    background: rgba(30, 60, 114, 0.1);
+                    border-radius: 50%;
+                    transform: translate(${x}px, ${y}px) scale(0);
+                    pointer-events: none;
+                    z-index: 0;
+                    animation: ripple 0.6s ease-out;
+                `;
+                
+                section.style.position = 'relative';
+                section.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            }
+
+            addAccessibilityFeatures() {
+                // Add skip link
+                const skipLink = document.createElement('a');
+                skipLink.href = '#main-content';
+                skipLink.textContent = 'Skip to main content';
+                skipLink.style.cssText = `
+                    position: absolute;
+                    top: -40px;
+                    left: 6px;
+                    background: var(--primary-color);
+                    color: white;
+                    padding: 8px;
+                    text-decoration: none;
+                    z-index: 1000;
+                    transition: top 0.3s;
+                `;
+                skipLink.addEventListener('focus', () => {
+                    skipLink.style.top = '6px';
+                });
+                skipLink.addEventListener('blur', () => {
+                    skipLink.style.top = '-40px';
+                });
+                document.body.insertBefore(skipLink, document.body.firstChild);
+
+                // Add main content landmark
+                const container = document.querySelector('.container');
+                container.id = 'main-content';
+                container.setAttribute('role', 'main');
+            }
+        }
+
+        // Add CSS for ripple animation
+        const rippleStyles = document.createElement('style');
+        rippleStyles.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: translate(var(--x), var(--y)) scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(rippleStyles);
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new PortfolioAnimations();
+        });
+
+        // Performance optimization
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                // Service worker registration would go here for PWA features
+            });
+        }
+    </script>
+</body>
+</html>
